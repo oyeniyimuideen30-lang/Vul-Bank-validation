@@ -1,0 +1,463 @@
+{
+  "info": {
+    "_postman_id": "a591b351-2038-4610-9c7a-a83586cc69d3",
+    "name": "Vulnerable Bank",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50095269",
+    "_collection_link": "https://go.postman.co/collection/50095269-a591b351-2038-4610-9c7a-a83586cc69d3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Account creation and login",
+      "item": [
+        {
+          "name": "Account creation (negative)",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Muideen\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/register",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Account creation (positive)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Muideen\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/register",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Negative",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Muideen\",\r\n  \"password\": \"password12\",\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/login",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Negative 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Muidee\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/login",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Positive",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Muideen\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/login",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Balance verification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://vulnbank.org/check_balance/1348257666",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "check_balance",
+                "1348257666"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Money transfer positive",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyNTY4NzAsInVzZXJuYW1lIjoiTXVpZGVlbiIsImlzX2FkbWluIjpmYWxzZSwiaWF0IjoxNzcxNjkzMDA5fQ.ZLgrxaSWeE6lndL3LMBhPEOjBsnd34WOLtKWyTXenI8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"to_account\": \"1136425174\",\r\n  \"amount\": 50,\r\n  \"description\": \"payed\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/transfer",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "transfer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Money transfer Negative",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"to_account\": \"113642\",\r\n  \"amount\": 50,\r\n  \"description\": \"payed\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/transfer",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "transfer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Password reset positive",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyNTY4NzAsInVzZXJuYW1lIjoiTXVpZGVlbiIsImlzX2FkbWluIjpmYWxzZSwiaWF0IjoxNzcxNjkzMDA5fQ.ZLgrxaSWeE6lndL3LMBhPEOjBsnd34WOLtKWyTXenI8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Muideen\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/api/v3/forgot-password",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Password reset negative",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Muideen\",\r\n  \"password\": \"Niyi\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/api/v3/forgot-password",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload profile picture Positive",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "f1d2285e-eb5e-4e92-b833-938f5601d1c5",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://vulnbank.org/upload_profile_picture",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "upload_profile_picture"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": null,
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload profile picture Negative",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "f1d2285e-eb5e-4e92-b833-938f5601d1c5",
+                  "src": "fq8PqMfzL/FB_IMG_1761836711663.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://vulnbank.org/upload_profile_picture",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "upload_profile_picture"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": null,
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload profile image by URL (positive)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyNTY4NzAsInVzZXJuYW1lIjoiTXVpZGVlbiIsImlzX2FkbWluIjpmYWxzZSwiaWF0IjoxNzcxNjkzMDA5fQ.ZLgrxaSWeE6lndL3LMBhPEOjBsnd34WOLtKWyTXenI8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image_url\": \"https://s3.eu-west-3.amazonaws.com/waya-2.0-file-resources/converted-files/4/4_1765541366017_5249.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/upload_profile_picture_url",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "upload_profile_picture_url"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload profile image by URL Negative",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image_url\": \"http://127.0.0.1:8080/image.png\"\r\n}\r\n\r\n//\r\n//\"\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://vulnbank.org/upload_profile_picture_url",
+              "protocol": "https",
+              "host": [
+                "vulnbank",
+                "org"
+              ],
+              "path": [
+                "upload_profile_picture_url"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
